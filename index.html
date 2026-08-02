@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helenea Garcia — Quality Assurance Specialist, AI-Enabled Operations</title>
+<meta name="description" content="Portfolio of Helenea Garcia, a Quality Assurance specialist building AI-powered QA and operations tools with Claude — evaluation systems, coaching workflows, and process automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   DESIGN TOKENS
+   ========================================================== */
+:root{
+  --ink:#0a0e13;
+  --panel:#11161d;
+  --panel-2:#171e27;
+  --line:#232c38;
+  --line-soft:#1a212b;
+  --text:#eceff3;
+  --text-dim:#8a95a6;
+  --text-faint:#5b6472;
+  --amber:#f5a623;
+  --amber-dim:#7a5a22;
+  --green:#34d399;
+  --red:#fb6b6b;
+  --disp:'Space Grotesk',sans-serif;
+  --body:'Inter',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --radius:10px;
+  --maxw:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{animation-duration:.001ms !important;transition-duration:.001ms !important;}}
+body{
+  background:var(--ink);
+  color:var(--text);
+  font-family:var(--body);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none;}
+::selection{background:var(--amber-dim);color:#fff;}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;}
+img{max-width:100%;display:block;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+
+/* ---------- status ticker ---------- */
+.ticker{
+  background:var(--panel);
+  border-bottom:1px solid var(--line);
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.03em;
+  color:var(--text-faint);
+  padding:7px 0;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.ticker .wrap{display:flex;align-items:center;gap:22px;}
+.ticker .dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 0 3px rgba(52,211,153,.15);flex-shrink:0;}
+.ticker span.sep{color:var(--line);}
+
+/* ---------- nav ---------- */
+header.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(10,14,19,.86);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+.brand{font-family:var(--disp);font-weight:700;font-size:16px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;}
+.brand .mark{width:9px;height:9px;border-radius:2px;background:var(--amber);display:inline-block;transform:rotate(45deg);}
+nav.links{display:flex;align-items:center;gap:30px;}
+nav.links a{font-size:13px;color:var(--text-dim);font-weight:500;transition:color .15s;}
+nav.links a:hover{color:var(--text);}
+.nav-cta{
+  font-family:var(--mono);font-size:12px;color:var(--ink)!important;
+  background:var(--amber);padding:8px 14px;border-radius:6px;font-weight:500;
+  transition:filter .15s;
+}
+.nav-cta:hover{filter:brightness(1.08);}
+.nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:6px;width:38px;height:38px;color:var(--text);}
+
+/* ---------- hero ---------- */
+.hero{padding:88px 0 64px;border-bottom:1px solid var(--line);}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.08em;
+  text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--amber);display:inline-block;}
+.hero h1{
+  font-family:var(--disp);font-weight:700;font-size:56px;line-height:1.05;letter-spacing:-.03em;
+  max-width:780px;margin-bottom:24px;
+}
+.hero h1 em{color:var(--amber);font-style:normal;}
+.hero p.lead{font-size:17px;color:var(--text-dim);max-width:600px;margin-bottom:36px;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:32px;}
+.seeking{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:56px;}
+.seeking-lbl{font-family:var(--mono);font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em;}
+.seeking-pill{font-family:var(--mono);font-size:11.5px;color:var(--text-dim);border:1px solid var(--line);padding:5px 11px;border-radius:20px;}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:8px;
+  font-size:14px;font-weight:600;font-family:var(--body);transition:all .15s;border:1px solid transparent;
+}
+.btn-primary{background:var(--amber);color:var(--ink);}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px);}
+.btn-outline{border-color:var(--line);color:var(--text);}
+.btn-outline:hover{border-color:var(--text-faint);background:var(--panel);}
+
+/* ---------- readout strip (signature element) ---------- */
+.readout{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  background:var(--panel);
+}
+.readout .tile{padding:20px 22px;border-right:1px solid var(--line);position:relative;}
+.readout .tile:last-child{border-right:none;}
+.readout .tile .lbl{font-family:var(--mono);font-size:10.5px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:6px;margin-bottom:8px;}
+.readout .tile .lbl .d{width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block;}
+.readout .tile .val{font-family:var(--disp);font-weight:700;font-size:26px;letter-spacing:-.01em;}
+.readout .tile .val small{font-family:var(--mono);font-size:12px;color:var(--text-faint);font-weight:400;margin-left:2px;}
+@media (max-width:760px){.readout{grid-template-columns:repeat(2,1fr);}.readout .tile:nth-child(2){border-right:none;}}
+
+/* ---------- section shell ---------- */
+section{padding:80px 0;border-bottom:1px solid var(--line);}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:44px;gap:20px;flex-wrap:wrap;}
+.sec-head h2{font-family:var(--disp);font-size:32px;font-weight:700;letter-spacing:-.02em;}
+.sec-head p{color:var(--text-dim);font-size:14px;max-width:380px;}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;}
+.about-copy p{color:var(--text-dim);font-size:14.5px;margin-bottom:16px;max-width:560px;}
+.about-copy p:last-child{margin-bottom:0;}
+.about-competencies{border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;background:var(--panel);height:fit-content;}
+.about-competencies .k{font-family:var(--mono);font-size:11px;color:var(--amber);text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px;}
+.about-competencies ul{list-style:none;}
+.about-competencies li{font-size:13px;color:var(--text-dim);padding:8px 0;border-bottom:1px solid var(--line-soft);padding-left:16px;position:relative;}
+.about-competencies li:last-child{border-bottom:none;}
+.about-competencies li::before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;background:var(--amber);border-radius:1px;transform:rotate(45deg);}
+@media (max-width:820px){.about-grid{grid-template-columns:1fr;}}
+
+/* ---------- case study cards ---------- */
+.case{
+  display:grid;grid-template-columns:260px 1fr;gap:0;
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  margin-bottom:24px;background:var(--panel);
+}
+.case:last-child{margin-bottom:0;}
+.case-meta{
+  background:var(--panel-2);padding:28px 24px;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;gap:18px;
+}
+.case-id{font-family:var(--mono);font-size:11px;color:var(--text-faint);letter-spacing:.05em;}
+.status-pill{
+  display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;
+  padding:4px 9px;border-radius:20px;width:fit-content;font-weight:500;letter-spacing:.02em;
+}
+.status-live{background:rgba(52,211,153,.1);color:var(--green);border:1px solid rgba(52,211,153,.25);}
+.status-proto{background:rgba(245,166,35,.1);color:var(--amber);border:1px solid rgba(245,166,35,.25);}
+.status-pill .d{width:5px;height:5px;border-radius:50%;background:currentColor;}
+.meta-row .k{font-family:var(--mono);font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;}
+.meta-row .v{font-size:12.5px;color:var(--text-dim);line-height:1.5;}
+.case-body{padding:28px 30px;}
+.case-body h3{font-family:var(--disp);font-size:22px;font-weight:700;letter-spacing:-.01em;margin-bottom:4px;}
+.case-body .tag{font-size:12.5px;color:var(--amber);font-weight:600;margin-bottom:14px;display:block;}
+.case-body p.desc{color:var(--text-dim);font-size:14px;margin-bottom:20px;max-width:640px;}
+.feat-list{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin-bottom:22px;}
+.feat-list li{list-style:none;font-size:13px;color:var(--text-dim);padding-left:16px;position:relative;}
+.feat-list li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;background:var(--amber);border-radius:1px;transform:rotate(45deg);}
+.case-links{display:flex;gap:12px;flex-wrap:wrap;}
+.case-links a{
+  font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--text);
+  border:1px solid var(--line);padding:9px 14px;border-radius:7px;display:inline-flex;align-items:center;gap:7px;
+  transition:all .15s;
+}
+.case-links a:hover{border-color:var(--amber);color:var(--amber);}
+@media (max-width:760px){.case{grid-template-columns:1fr;}.case-meta{border-right:none;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:wrap;}.feat-list{grid-template-columns:1fr;}}
+
+/* ---------- approach ---------- */
+.approach-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+.approach-item{background:var(--panel);padding:26px 26px;}
+.approach-item .k{font-family:var(--mono);font-size:11px;color:var(--amber);margin-bottom:10px;letter-spacing:.04em;}
+.approach-item h4{font-family:var(--disp);font-size:17px;font-weight:600;margin-bottom:8px;}
+.approach-item p{font-size:13.5px;color:var(--text-dim);}
+@media (max-width:760px){.approach-grid{grid-template-columns:1fr;}}
+
+/* ---------- skills ---------- */
+.skill-group{margin-bottom:26px;}
+.skill-group:last-child{margin-bottom:0;}
+.skill-group .k{font-family:var(--mono);font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;}
+.pill-row{display:flex;flex-wrap:wrap;gap:9px;}
+.skill-pill{
+  font-size:13px;font-weight:500;color:var(--text-dim);border:1px solid var(--line);
+  padding:8px 14px;border-radius:20px;background:var(--panel);transition:all .15s;
+}
+.skill-pill:hover{border-color:var(--amber);color:var(--text);}
+
+/* ---------- contact ---------- */
+.contact{border-bottom:none;padding-bottom:60px;}
+.contact-box{
+  border:1px solid var(--line);border-radius:var(--radius);padding:52px 44px;
+  background:linear-gradient(160deg,var(--panel) 0%,var(--panel-2) 100%);
+  text-align:center;
+}
+.contact-box h2{font-family:var(--disp);font-size:34px;font-weight:700;letter-spacing:-.02em;margin-bottom:14px;}
+.contact-box p{color:var(--text-dim);font-size:14.5px;max-width:440px;margin:0 auto 30px;}
+.contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+
+footer{padding:26px 0;}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;color:var(--text-faint);flex-wrap:wrap;gap:10px;}
+
+/* ---------- reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ============================================================
+   NEW: status badges (implemented vs planned honesty system)
+   ============================================================ */
+.status-tag{
+  display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;
+  padding:4px 10px;border-radius:20px;font-weight:500;letter-spacing:.03em;white-space:nowrap;
+}
+.status-tag .d{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0;}
+.tag-implemented{background:rgba(52,211,153,.1);color:var(--green);border:1px solid rgba(52,211,153,.25);}
+.tag-planned{background:rgba(245,166,35,.1);color:var(--amber);border:1px solid rgba(245,166,35,.3);}
+.tag-concept{background:rgba(138,149,166,.1);color:var(--text-dim);border:1px solid var(--line);}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:22px;}
+.legend .item{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;color:var(--text-faint);}
+.legend .sw{width:12px;height:12px;border-radius:3px;flex-shrink:0;}
+.legend .sw.solid{background:var(--green);}
+.legend .sw.dash{background:transparent;border:1.5px dashed var(--amber);}
+
+/* ============================================================
+   NEW: case study — deep structure
+   ============================================================ */
+.case-deep{
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  background:var(--panel);margin-bottom:32px;
+}
+.case-deep:last-child{margin-bottom:0;}
+.case-hero{
+  padding:32px 34px 28px;border-bottom:1px solid var(--line);
+  background:var(--panel-2);
+}
+.case-hero-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+.case-hero .case-id{font-family:var(--mono);font-size:11px;color:var(--text-faint);}
+.case-hero h3{font-family:var(--disp);font-size:26px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px;}
+.case-hero .tagline{color:var(--amber);font-size:13.5px;font-weight:600;margin-bottom:14px;}
+.case-hero .summary{color:var(--text-dim);font-size:14px;max-width:760px;}
+.case-hero-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+.case-hero-links a, .case-hero-links button{
+  font-family:var(--mono);font-size:12px;font-weight:500;color:var(--text);
+  border:1px solid var(--line);padding:9px 14px;border-radius:7px;display:inline-flex;align-items:center;gap:7px;
+  transition:all .15s;background:none;cursor:pointer;
+}
+.case-hero-links a:hover, .case-hero-links button:hover{border-color:var(--amber);color:var(--amber);}
+.case-hero-links .primary{background:var(--amber);color:var(--ink);border-color:var(--amber);}
+.case-hero-links .primary:hover{color:var(--ink);filter:brightness(1.08);}
+
+.case-tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--ink);padding:0 34px;}
+.case-tab{
+  font-family:var(--mono);font-size:11.5px;color:var(--text-faint);padding:14px 4px;margin-right:26px;
+  border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer;transition:color .15s;
+}
+.case-tab:hover{color:var(--text-dim);}
+.case-tab.active{color:var(--amber);border-color:var(--amber);}
+.case-panels{padding:30px 34px 34px;}
+.case-panel{display:none;}
+.case-panel.active{display:block;}
+.case-panel h4{font-family:var(--disp);font-size:16px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+.case-panel p{color:var(--text-dim);font-size:13.5px;margin-bottom:14px;max-width:720px;}
+.case-panel p:last-child{margin-bottom:0;}
+.case-panel ul{margin-bottom:14px;}
+.case-panel li{list-style:none;color:var(--text-dim);font-size:13.5px;padding:6px 0 6px 18px;position:relative;max-width:700px;}
+.case-panel li::before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;background:var(--amber);border-radius:1px;transform:rotate(45deg);}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+@media (max-width:760px){.two-col{grid-template-columns:1fr;}}
+.prompt-block{
+  background:var(--ink);border:1px solid var(--line);border-radius:8px;padding:16px 18px;
+  font-family:var(--mono);font-size:11.5px;color:var(--text-dim);line-height:1.7;white-space:pre-wrap;
+  margin-bottom:14px;overflow-x:auto;
+}
+.prompt-block .xml-tag{color:var(--amber);}
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px;}
+@media (max-width:640px){.metric-row{grid-template-columns:1fr 1fr;}}
+.metric-tile{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--ink);}
+.metric-tile .v{font-family:var(--disp);font-size:22px;font-weight:700;color:var(--amber);}
+.metric-tile .l{font-family:var(--mono);font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em;margin-top:4px;}
+.stack-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px;}
+.stack-chip{font-family:var(--mono);font-size:11.5px;color:var(--text-dim);border:1px solid var(--line);padding:6px 11px;border-radius:6px;background:var(--ink);}
+
+/* ---------- architecture diagram ---------- */
+.diagram-wrap{border:1px solid var(--line);border-radius:8px;padding:26px 20px;background:var(--ink);overflow-x:auto;}
+.flow-row{display:flex;align-items:center;gap:0;min-width:max-content;}
+.flow-node{
+  border-radius:8px;padding:14px 16px;min-width:118px;text-align:center;flex-shrink:0;
+}
+.flow-node .t{font-family:var(--mono);font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px;}
+.flow-node .n{font-family:var(--disp);font-size:13px;font-weight:600;}
+.node-live{border:1.5px solid var(--green);background:rgba(52,211,153,.06);}
+.node-planned{border:1.5px dashed var(--amber);background:rgba(245,166,35,.05);}
+.flow-arrow{color:var(--text-faint);font-size:16px;padding:0 10px;flex-shrink:0;}
+.flow-branch{display:flex;flex-direction:column;gap:10px;align-items:center;}
+.hitl-note{
+  margin-top:16px;padding:12px 16px;border-left:2px solid var(--amber);background:rgba(245,166,35,.05);
+  font-size:12.5px;color:var(--text-dim);border-radius:0 6px 6px 0;
+}
+
+/* ============================================================
+   NEW: Claude Engineering & Agent Systems sections
+   ============================================================ */
+.eng-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:28px;}
+.eng-item{background:var(--panel);padding:24px 22px;}
+.eng-item .k{font-family:var(--mono);font-size:10.5px;color:var(--amber);margin-bottom:10px;letter-spacing:.04em;text-transform:uppercase;}
+.eng-item h4{font-family:var(--disp);font-size:15.5px;font-weight:600;margin-bottom:8px;}
+.eng-item p{font-size:12.5px;color:var(--text-dim);margin-bottom:8px;}
+.eng-item .status-tag{margin-top:6px;}
+@media (max-width:900px){.eng-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:640px){.eng-grid{grid-template-columns:1fr;}}
+
+.model-table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:6px;}
+.model-table th{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-faint);background:var(--panel-2);padding:10px 14px;text-align:left;}
+.model-table td{padding:12px 14px;font-size:13px;color:var(--text-dim);border-top:1px solid var(--line);}
+.model-table td:first-child{font-family:var(--disp);font-weight:600;color:var(--text);}
+
+.agent-flow{border:1px solid var(--line);border-radius:8px;padding:24px;background:var(--ink);}
+.agent-role{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line-soft);}
+.agent-role:last-child{border-bottom:none;}
+.agent-role .badge-circle{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--amber);color:var(--amber);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:600;flex-shrink:0;}
+.agent-role .role-name{font-family:var(--disp);font-weight:600;font-size:14px;margin-bottom:3px;}
+.agent-role .role-desc{font-size:12.5px;color:var(--text-dim);}
+
+/* ---------- documentation ---------- */
+.doc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media (max-width:800px){.doc-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:560px){.doc-grid{grid-template-columns:1fr;}}
+.doc-card{border:1px solid var(--line);border-radius:8px;padding:20px;background:var(--panel);transition:all .15s;}
+.doc-card:hover{border-color:var(--amber);transform:translateY(-2px);}
+.doc-card .ic{width:34px;height:34px;border-radius:8px;background:var(--panel-2);display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-family:var(--mono);color:var(--amber);font-size:14px;}
+.doc-card h5{font-family:var(--disp);font-size:14px;font-weight:600;margin-bottom:5px;}
+.doc-card p{font-size:12px;color:var(--text-dim);margin-bottom:12px;}
+.doc-card a{font-family:var(--mono);font-size:11.5px;color:var(--amber);font-weight:500;}
+
+/* ---------- video placeholder ---------- */
+.video-placeholder{
+  border:1.5px dashed var(--line);border-radius:8px;aspect-ratio:16/9;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;background:var(--panel-2);color:var(--text-faint);
+  font-family:var(--mono);font-size:11.5px;text-align:center;padding:20px;
+}
+.video-placeholder .play{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--text-faint);display:flex;align-items:center;justify-content:center;font-size:16px;}
+
+/* ---------- production readiness ---------- */
+.pr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+@media (max-width:760px){.pr-grid{grid-template-columns:1fr;}}
+.pr-item{border:1px solid var(--line);border-radius:8px;padding:20px 22px;background:var(--panel);}
+.pr-item .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px;}
+.pr-item h4{font-family:var(--disp);font-size:14.5px;font-weight:600;}
+.pr-item p{font-size:12.5px;color:var(--text-dim);}
+
+@media (max-width:900px){
+  .hero h1{font-size:40px;}
+  nav.links{display:none;}
+  nav.links.mobile-open{display:flex;position:fixed;top:97px;left:0;right:0;bottom:0;background:var(--ink);flex-direction:column;padding:26px 28px;gap:4px;z-index:60;overflow-y:auto;}
+  nav.links.mobile-open a{padding:14px 4px;border-bottom:1px solid var(--line);font-size:15px;}
+  .nav-toggle{display:block;}
+  .eng-grid{grid-template-columns:1fr 1fr;}
+  .case-tabs{padding:0 20px;}
+  .case-panels{padding:24px 20px;}
+  .case-hero{padding:24px 20px;}
+}
+</style>
+</head>
+<body>
+
+<div class="ticker">
+  <div class="wrap">
+    <span><span class="dot"></span> STATUS: OPEN TO WORK</span>
+    <span class="sep">/</span>
+    <span>ROLE: QUALITY ASSURANCE SPECIALIST · CLAUDE AI SPECIALIST</span>
+    <span class="sep">/</span>
+    <span>FOCUS: QUALITY MONITORING · COACHING · AI-ENABLED OPERATIONS</span>
+    <span class="sep">/</span>
+    <span>BASED: PHILIPPINES (REMOTE)</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="brand"><span class="mark"></span>Helenea Garcia</a>
+    <nav class="links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#work">Case Studies</a>
+      <a href="#claude-eng">Claude Engineering</a>
+      <a href="#agents">Agent Systems</a>
+      <a href="#skills">Skills</a>
+      <a href="#docs">Docs</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span id="navToggleIcon">☰</span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" style="border-bottom:1px solid var(--line);padding-bottom:0;">
+    <div class="wrap">
+      <div class="eyebrow">AI Automation &amp; Claude AI Specialist</div>
+      <h1>I design AI workflows built to be <em>verified</em>, not just demoed.</h1>
+      <p class="lead">My background is in quality assurance and operations — scoring performance, catching errors, and turning judgment calls into repeatable process. I now apply that discipline to Claude-powered systems: evaluation frameworks, human-in-the-loop automation, and business workflows designed so every AI output can be checked, scored, and trusted before it reaches a decision.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary">View case studies ↓</a>
+        <a href="#claude-eng" class="btn btn-outline">See my Claude approach</a>
+        <a href="#contact" class="btn btn-outline">Get in touch</a>
+      </div>
+      <div class="seeking reveal">
+        <span class="seeking-lbl">Currently seeking</span>
+        <span class="seeking-pill">AI Automation Engineer</span>
+        <span class="seeking-pill">Claude AI Specialist</span>
+        <span class="seeking-pill">AI Agent Engineer</span>
+        <span class="seeking-pill">AI Solutions Architect</span>
+        <span class="seeking-pill">QA Specialist / Trainer</span>
+      </div>
+    </div>
+    <div class="wrap" style="padding-bottom:56px;">
+      <div class="readout reveal">
+        <div class="tile">
+          <div class="lbl"><span class="d"></span>Evaluation Records Modeled</div>
+          <div class="val">300<small>+</small></div>
+        </div>
+        <div class="tile">
+          <div class="lbl"><span class="d"></span>Scorecard Sections</div>
+          <div class="val">7<small>weighted</small></div>
+        </div>
+        <div class="tile">
+          <div class="lbl"><span class="d"></span>End-to-End Systems Designed</div>
+          <div class="val">02<small>live / proto</small></div>
+        </div>
+        <div class="tile">
+          <div class="lbl"><span class="d"></span>Human-in-the-Loop Checkpoints</div>
+          <div class="val">100<small>%</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px;">About</div>
+          <h2>Quality has always been the job. AI is the new tool for doing it.</h2>
+        </div>
+      </div>
+      <div class="about-grid reveal">
+        <div class="about-copy">
+          <p>I'm a Quality Assurance professional with experience in quality monitoring, performance coaching, administrative support, and operations coordination. Throughout my career, I've helped maintain high service standards by evaluating performance, identifying improvement opportunities, and providing constructive feedback that supports individual and team success.</p>
+          <p>Alongside QA, I handle administrative work — email and calendar management, documentation, scheduling, database updates, reporting, and cross-functional coordination. I enjoy building organized workflows and improving processes so daily operations run efficiently.</p>
+          <p>I'm passionate about continuous learning, and I use AI productivity tools, automation, and digital solutions to improve efficiency while keeping accuracy and quality intact — which is what led me to design and build the two systems on this page.</p>
+        </div>
+        <div class="about-competencies">
+          <div class="k">Core Competencies</div>
+          <ul>
+            <li>Quality Assurance &amp; Quality Monitoring</li>
+            <li>Performance Coaching &amp; Feedback</li>
+            <li>QA Training &amp; Knowledge Sharing</li>
+            <li>Administrative &amp; Operations Support</li>
+            <li>Email &amp; Calendar Management</li>
+            <li>Data Entry &amp; Database Management</li>
+            <li>Documentation &amp; Report Preparation</li>
+            <li>Process Improvement &amp; SOP Compliance</li>
+            <li>Google Workspace &amp; Microsoft Office</li>
+            <li>Canva, Slack, Zoom &amp; AI Productivity Tools</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORK ================= -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px;">Selected Work</div>
+          <h2>Two systems, engineered so the AI's judgment can be checked.</h2>
+        </div>
+        <p>Full breakdowns below — problem, architecture, Claude workflow, prompt strategy, evaluation framework, and honest results. Green = running in this build. Amber dashed = designed, not yet connected.</p>
+      </div>
+      <div class="legend reveal">
+        <div class="item"><span class="sw solid"></span>Implemented in this build</div>
+        <div class="item"><span class="sw dash"></span>Designed / planned next</div>
+      </div>
+
+      <!-- ============ CASE 001 — QA AUTOMATE PRO ============ -->
+      <article class="case-deep reveal" data-case="1">
+        <div class="case-hero">
+          <div class="case-hero-top">
+            <span class="case-id">CASE&nbsp;/&nbsp;001</span>
+            <span class="status-tag tag-implemented"><span class="d"></span>Live demo</span>
+            <span class="status-tag tag-planned"><span class="d"></span>Claude API: designed, not yet connected</span>
+          </div>
+          <h3>QA Automate Pro</h3>
+          <div class="tagline">AI-powered QA management for BPO teams</div>
+          <p class="summary">A quality-assurance platform that replaces spreadsheet scorecards with a weighted evaluation engine, automatic critical-error detection, coaching workflows tied directly to scores, and an AI Evaluation Assistant slot built to accept transcripts and return a structured, rubric-grounded assessment.</p>
+          <div class="case-hero-links">
+            <a href="https://helenea-ai.github.io/qa-automate-pro-/" target="_blank" rel="noopener" class="primary">↗ Live demo</a>
+            <a href="#" data-github-pending>⌥ GitHub — add repo link</a>
+            <a href="#docs">📄 Documentation</a>
+            <a href="#case1-video">▶ Walkthrough video</a>
+          </div>
+        </div>
+        <div class="case-tabs" role="tablist">
+          <div class="case-tab active" data-target="c1-overview">Overview</div>
+          <div class="case-tab" data-target="c1-architecture">Architecture</div>
+          <div class="case-tab" data-target="c1-claude">Claude Workflow</div>
+          <div class="case-tab" data-target="c1-prompt">Prompt Strategy</div>
+          <div class="case-tab" data-target="c1-eval">Evaluation Framework</div>
+          <div class="case-tab" data-target="c1-results">Results &amp; Lessons</div>
+        </div>
+        <div class="case-panels">
+
+          <div class="case-panel active" id="c1-overview">
+            <h4>Business problem</h4>
+            <p>BPO QA teams typically score calls against a checklist by hand — spreadsheet tallies, inconsistent scoring between evaluators, and feedback that arrives days after the call, disconnected from any coaching plan.</p>
+            <h4>Solution</h4>
+            <p>A single system where the scorecard, the score, the coaching plan, and the audit trail all live together — plus an AI assistant slot that can pre-score a transcript against the exact same rubric a human evaluator uses, so AI and human scores are directly comparable.</p>
+            <ul>
+              <li>Weighted scorecards with automatic critical-error &amp; pass/fail logic</li>
+              <li>AI transcript analysis — strengths, risks, compliance flags, action plan</li>
+              <li>Coaching Center with SMART goals and exportable reports</li>
+              <li>Dashboards, audit calendar, and cross-team comparison reports</li>
+            </ul>
+            <div class="stack-row">
+              <span class="stack-chip">HTML5</span><span class="stack-chip">CSS3</span><span class="stack-chip">Vanilla JavaScript</span>
+              <span class="stack-chip">Chart.js</span><span class="stack-chip">Modular component architecture</span>
+            </div>
+          </div>
+
+          <div class="case-panel" id="c1-architecture">
+            <h4>System architecture</h4>
+            <div class="diagram-wrap">
+              <div class="flow-row">
+                <div class="flow-node node-live"><div class="t">Evaluator</div><div class="n">User</div></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node node-live"><div class="t">Frontend</div><div class="n">Evaluation UI</div></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node node-live"><div class="t">Logic Layer</div><div class="n">Scoring Engine</div></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node node-planned"><div class="t">Planned</div><div class="n">Claude API</div></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node node-live"><div class="t">Validation</div><div class="n">Rubric Gate</div></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node node-live"><div class="t">Storage</div><div class="n">Data Layer</div></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node node-live"><div class="t">Output</div><div class="n">Dashboard</div></div>
+              </div>
+              <div class="hitl-note">Human-in-the-loop checkpoint: every AI-generated score lands in the same review UI a human evaluator uses — an evaluator can accept, edit, or override any field before it's final. Nothing auto-publishes.</div>
+            </div>
+            <div class="two-col mt-3" style="margin-top:20px;">
+              <div>
+                <h4>Running today</h4>
+                <ul>
+                  <li>Weighted scoring engine — 7 sections, live in the browser</li>
+                  <li>Critical-error gate that forces an automatic fail</li>
+                  <li>Coaching Center, audit tracker, and reporting all reading from the same evaluation records</li>
+                </ul>
+              </div>
+              <div>
+                <h4>What a live Claude connection adds</h4>
+                <ul>
+                  <li>Transcript → structured assessment without a human doing the first pass</li>
+                  <li>Persistent storage (Supabase/Postgres) in place of the in-browser dataset</li>
+                  <li>An audit log comparing AI scores to human scores over time</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-panel" id="c1-claude">
+            <h4>Claude workflow <span class="status-tag tag-implemented" style="margin-left:4px;"><span class="d"></span>Simulated logic, live in this build</span></h4>
+            <p>Today, pasting a transcript runs it through a deterministic scoring engine — keyword and structure heuristics that return the same shape of output a live model call would: a score, strengths, weaknesses, compliance flags, a coaching plan, and a summary. It's built this way on purpose, so the UI never has to change when a real API call replaces the heuristic.</p>
+            <h4 style="margin-top:20px;">Planned live workflow <span class="status-tag tag-planned" style="margin-left:4px;"><span class="d"></span>Designed, not yet connected</span></h4>
+            <p>The transcript and the same 7-section rubric get sent to Claude as context; the response is parsed into the identical structured object the heuristic engine already produces, so nothing downstream — dashboards, coaching, exports — needs to know whether the score came from a human, a heuristic, or Claude.</p>
+            <h4 style="margin-top:20px;">How I'd tier model calls</h4>
+            <table class="model-table">
+              <thead><tr><th>Model</th><th>Use case</th><th>Why</th></tr></thead>
+              <tbody>
+                <tr><td>Haiku</td><td>First-pass triage of routine, low-risk calls</td><td>Fast, cheap, good enough to flag "needs a closer look"</td></tr>
+                <tr><td>Sonnet</td><td>Full transcript evaluations against the 7-section rubric</td><td>Best balance of reasoning quality and cost for structured scoring</td></tr>
+                <tr><td>Opus</td><td>Disputed scores, appeals, edge cases</td><td>Reserved for the calls where reasoning depth matters most</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="case-panel" id="c1-prompt">
+            <h4>Prompt strategy <span class="status-tag tag-planned" style="margin-left:4px;"><span class="d"></span>Designed — not yet tested against a live API</span></h4>
+            <p>The core idea: force the model to ground every field back to the same 7 weighted scorecard sections a human evaluator already uses, so AI output and human output are the same currency — not a separate "AI opinion" bolted on the side.</p>
+            <div class="prompt-block">&lt;<span class="xml-tag">system</span>&gt;
+You are a QA evaluator scoring a call transcript against a fixed
+7-section rubric. Score only what the transcript supports. If a
+section cannot be assessed, mark it "insufficient evidence" —
+never infer a score you can't justify from the text.
+&lt;/<span class="xml-tag">system</span>&gt;
+
+&lt;<span class="xml-tag">rubric</span>&gt;
+  {greeting, verification, empathy, resolution,
+   communication, compliance, documentation}
+  — weights and critical-section flags injected here
+&lt;/<span class="xml-tag">rubric</span>&gt;
+
+&lt;<span class="xml-tag">transcript</span>&gt;{{call_transcript}}&lt;/<span class="xml-tag">transcript</span>&gt;
+
+Return:
+&lt;<span class="xml-tag">assessment</span>&gt;
+  &lt;<span class="xml-tag">section</span> name="..." score="0-100" evidence="quoted or paraphrased basis"/&gt;
+  &lt;<span class="xml-tag">critical_flags</span>/&gt;
+  &lt;<span class="xml-tag">strengths</span>/&gt; &lt;<span class="xml-tag">weaknesses</span>/&gt;
+  &lt;<span class="xml-tag">coaching_plan</span>/&gt; &lt;<span class="xml-tag">summary</span>/&gt;
+&lt;/<span class="xml-tag">assessment</span>&gt;</div>
+            <p>The XML structure isn't decorative — it maps one-to-one to the fields the dashboard, coaching center, and exports already read from the heuristic engine, so parsing the response is a formality, not a redesign.</p>
+          </div>
+
+          <div class="case-panel" id="c1-eval">
+            <h4>Evaluation framework <span class="status-tag tag-implemented" style="margin-left:4px;"><span class="d"></span>Implemented</span></h4>
+            <p>Every evaluation — human or AI — runs through the same weighted formula: <code>Σ(section_score × section_weight) ÷ 100</code>, with any critical section scoring below 50 forcing an automatic fail regardless of the total. This is the part of "AI evaluation" I actually have real expertise in: designing the rubric itself.</p>
+            <h4 style="margin-top:20px;">Planned: evaluating the evaluator <span class="status-tag tag-planned" style="margin-left:4px;"><span class="d"></span>Planned</span></h4>
+            <p>Before trusting AI scores unsupervised, I'd run a calibration pass: sample a batch of transcripts, score them with both a human evaluator and Claude, and track the agreement rate. Evaluations where the two diverge past a threshold get routed to a senior QA reviewer instead of auto-publishing — treating the AI itself as something to be evaluated, not just trusted.</p>
+          </div>
+
+          <div class="case-panel" id="c1-results">
+            <h4>Results</h4>
+            <div class="metric-row">
+              <div class="metric-tile"><div class="v">7</div><div class="l">Weighted sections, auto-scored instantly</div></div>
+              <div class="metric-tile"><div class="v">0</div><div class="l">Manual tally sheets required</div></div>
+              <div class="metric-tile"><div class="v">1</div><div class="l">Shared data shape for human, heuristic &amp; future Claude scores</div></div>
+            </div>
+            <h4>Lessons learned</h4>
+            <ul>
+              <li>Designing the critical-error gate made it clear that "AI trustworthiness" is mostly rubric design, not model choice.</li>
+              <li>Building the human-override path first showed exactly where a live model call should — and shouldn't — get the final word.</li>
+              <li>Keeping the scoring interface model-agnostic means swapping the heuristic for a real Claude call is a backend change, not a UI redesign.</li>
+            </ul>
+            <div id="case1-video" class="video-placeholder mt-2" style="margin-top:16px;">
+              <div class="play">▶</div>
+              <div>60–90s walkthrough video<br>Coming soon</div>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- ============ CASE 002 — FIRSTDESK ============ -->
+      <article class="case-deep reveal" data-case="2">
+        <div class="case-hero">
+          <div class="case-hero-top">
+            <span class="case-id">CASE&nbsp;/&nbsp;002</span>
+            <span class="status-tag tag-implemented"><span class="d"></span>Auth, DB &amp; task engine live</span>
+            <span class="status-tag tag-planned"><span class="d"></span>Live Claude dialogue: wired, deployment-dependent</span>
+          </div>
+          <h3>Firstdesk</h3>
+          <div class="tagline">An AI workplace simulation for aspiring Executive Assistants</div>
+          <p class="summary">A simulated first day on the job. "Alex Reyes" — an AI employer with a consistent voice and priorities — hands the learner real tasks through a Slack-style composer and a calendar that actually conflicts, including one deliberately ambiguous judgment-call moment. The day ends in a written performance review, not a quiz score.</p>
+          <div class="case-hero-links">
+            <a href="projects/firstdesk.html" target="_blank" rel="noopener" class="primary">↗ View prototype</a>
+            <a href="#" data-github-pending>⌥ GitHub — add repo link</a>
+            <a href="#docs">📄 Documentation</a>
+            <a href="#case2-video">▶ Walkthrough video</a>
+          </div>
+        </div>
+        <div class="case-tabs" role="tablist">
+          <div class="case-tab active" data-target="c2-overview">Overview</div>
+          <div class="case-tab" data-target="c2-architecture">Architecture</div>
+          <div class="case-tab" data-target="c2-claude">Claude Workflow</div>
+          <div class="case-tab" data-target="c2-prompt">Prompt Strategy</div>
+          <div class="case-tab" data-target="c2-eval">Evaluation Framework</div>
+          <div class="case-tab" data-target="c2-results">Results &amp; Lessons</div>
+        </div>
+        <div class="case-panels">
+
+          <div class="case-panel active" id="c2-overview">
+            <h4>Business problem</h4>
+            <p>Most VA/EA training teaches tools — Gmail, Calendar, Slack — then checks comprehension with a quiz. The learner's first real test of judgment happens with an actual paying client, which is risky for the learner and the client.</p>
+            <h4>Solution</h4>
+            <p>A safe, simulated first day: real tasks, a real (if fictional) employer with a consistent personality, and one deliberately ambiguous moment — so the learner practices judgment before it costs them a job.</p>
+            <ul>
+              <li>Persistent AI-employer persona with a fixed voice, tone, and priorities</li>
+              <li>One designed ambiguous "judgment call" per session</li>
+              <li>Manager-style performance review at session end</li>
+              <li>Real account creation, auth, and session persistence</li>
+            </ul>
+            <div class="stack-row">
+              <span class="stack-chip">HTML5</span><span class="stack-chip">CSS3</span><span class="stack-chip">Vanilla JavaScript</span>
+              <span class="stack-chip">Supabase Auth</span><span class="stack-chip">Supabase Postgres</span><span class="stack-chip">Supabase Edge Functions</span>
+            </div>
+          </div>
+
+          <div class="case-panel" id="c2-architecture">
+            <h4>System architecture</h4>
+            <div class="diagram-wrap">
+              <div class="flow-row">
+                <div class="flow-node node-live"><div class="t">Learner</div><div class="n">User</div></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node node-live"><div class="t">Auth</div><div class="n">Supabase Auth</div></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node node-live"><div class="t">Task Engine</div><div class="n">Postgres query</div></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node node-live"><div class="t">Composer</div><div class="n">Slack-style UI</div></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node node-planned"><div class="t">Edge Function</div><div class="n">alex-ai → Claude</div></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node node-live"><div class="t">Fallback</div><div class="n">Scripted reaction</div></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node node-live"><div class="t">State</div><div class="n">Session saved</div></div>
+              </div>
+              <div class="hitl-note">Graceful-degradation checkpoint: the client calls a Supabase Edge Function that holds the Anthropic API key server-side and forwards the learner's message to Claude. If that call fails or isn't deployed, the app automatically falls back to a scripted-but-in-character reaction — the learner's day never breaks either way.</div>
+            </div>
+            <div class="two-col mt-3" style="margin-top:20px;">
+              <div>
+                <h4>Running today</h4>
+                <ul>
+                  <li>Real Supabase Auth — account creation, login, session persistence</li>
+                  <li>Task content pulled from a live Postgres table, not hardcoded</li>
+                  <li>Client-side call path to a Claude-backed Edge Function, with automatic scripted fallback</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Deployment-dependent</h4>
+                <ul>
+                  <li>Whether the "alex-ai" Edge Function is currently live depends on hosting/secret setup</li>
+                  <li>Tasks 2, 4, 5, and the Curveball are stepped through but not yet fully built out</li>
+                  <li>End-of-day performance review is currently scripted, not model-generated</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-panel" id="c2-claude">
+            <h4>Claude workflow <span class="status-tag tag-implemented" style="margin-left:4px;"><span class="d"></span>Integration code implemented</span></h4>
+            <p>The learner's reply is sent to a Supabase Edge Function (<code>alex-ai</code>), which is the only place the Anthropic API key exists — it never ships to the browser. If the call succeeds, Alex's reply comes back live from Claude. If it fails for any reason — network issue, function not deployed, missing secret — the app falls back to a scripted reaction that was written to match the same two outcomes the live model is expected to produce.</p>
+            <h4 style="margin-top:20px;">Why I built it this way</h4>
+            <p>I wanted the product to be honest about what's real: identity and task data are always real, and the AI layer is either live or gracefully degraded — never silently broken. That distinction between "simulated" and "real, with a safety net" is the same instinct I bring from QA: know exactly what you're actually verifying.</p>
+          </div>
+
+          <div class="case-panel" id="c2-prompt">
+            <h4>Prompt strategy <span class="status-tag tag-planned" style="margin-left:4px;"><span class="d"></span>Designed, mirrored in the fallback script</span></h4>
+            <p>Alex Reyes needed one fixed personality whether a reply comes from Claude or the scripted fallback — so the persona is defined once and both paths have to match it.</p>
+            <div class="prompt-block">&lt;<span class="xml-tag">system</span>&gt;
+You are Alex Reyes, founder of a small consulting firm and the
+learner's employer for their first day. Voice: warm, direct,
+busy but never rude. You hand off real tasks and react to how
+the learner handles them — plainly and kindly, like a real
+manager, never like a quiz grader.
+&lt;/<span class="xml-tag">system</span>&gt;
+
+&lt;<span class="xml-tag">task_context</span>&gt;{{task_slot}}: {{task_brief}}&lt;/<span class="xml-tag">task_context</span>&gt;
+&lt;<span class="xml-tag">learner_message</span>&gt;{{learner_reply}}&lt;/<span class="xml-tag">learner_message</span>&gt;
+
+Return one short, in-character reaction — no meta-commentary,
+no scoring language. If the reply is too vague or too long for
+the situation, react the way a real employer would: ask for
+what's missing, don't lecture.</div>
+            <p>The min-length / clarity heuristic used in the fallback script is a simplified stand-in for what this prompt is meant to judge — a direct line from "scripted logic today" to "what the live prompt needs to preserve."</p>
+          </div>
+
+          <div class="case-panel" id="c2-eval">
+            <h4>Evaluation framework <span class="status-tag tag-implemented" style="margin-left:4px;"><span class="d"></span>Basic version implemented</span></h4>
+            <p>Today, the learner's reply is checked with a simple heuristic (does it clear a minimum length/clarity bar), which maps to one of two pre-written outcomes: a success reaction or a coaching reaction.</p>
+            <h4 style="margin-top:20px;">Planned <span class="status-tag tag-planned" style="margin-left:4px;"><span class="d"></span>Planned</span></h4>
+            <p>Replace the binary heuristic with a small rubric — tone, clarity, completeness — scored by Claude and fed into the end-of-day performance review, using the same "rubric-first" evaluation thinking behind QA Automate Pro's scorecards. Same philosophy, two different products.</p>
+          </div>
+
+          <div class="case-panel" id="c2-results">
+            <h4>Results</h4>
+            <div class="metric-row">
+              <div class="metric-tile"><div class="v">100%</div><div class="l">AI-facing interactions have a scripted fallback</div></div>
+              <div class="metric-tile"><div class="v">0</div><div class="l">API keys shipped to the browser</div></div>
+              <div class="metric-tile"><div class="v">1</div><div class="l">Persona definition shared by live and fallback paths</div></div>
+            </div>
+            <h4>Lessons learned</h4>
+            <ul>
+              <li>Wiring a real Edge Function first — before worrying about the "AI" part — is what taught me API keys never belong in client code.</li>
+              <li>Writing the fallback script forced me to define Alex's personality precisely enough that a future prompt has something concrete to match.</li>
+              <li>A product that "gracefully degrades" is more production-ready than one that only works when every service is up.</li>
+            </ul>
+            <div id="case2-video" class="video-placeholder mt-2" style="margin-top:16px;">
+              <div class="play">▶</div>
+              <div>60–90s walkthrough video<br>Coming soon</div>
+            </div>
+          </div>
+
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= CLAUDE ENGINEERING ================= -->
+  <section id="claude-eng">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px;">Claude Engineering</div>
+          <h2>How I actually build with Claude.</h2>
+        </div>
+        <p>I build through detailed, iterative specs in Claude Code / Claude.ai — not raw API calls yet. Both are shown honestly below.</p>
+      </div>
+      <div class="eng-grid reveal">
+        <div class="eng-item">
+          <div class="k">Workflow</div>
+          <h4>Spec-first, conversation-driven builds</h4>
+          <p>I write a full functional spec — modules, data model, visual system, edge cases — then direct Claude Code through it feature by feature, reviewing each output before moving on. Both projects on this page, and this portfolio itself, were built this way.</p>
+          <span class="status-tag tag-implemented"><span class="d"></span>How I work today</span>
+        </div>
+        <div class="eng-item">
+          <div class="k">Session &amp; Context</div>
+          <h4>Steering long multi-turn builds</h4>
+          <p>Both apps took 10+ iterative turns to build. I keep context coherent by front-loading full requirements per feature, checking the actual output against the spec, and correcting drift before requesting the next piece.</p>
+          <span class="status-tag tag-implemented"><span class="d"></span>How I work today</span>
+        </div>
+        <div class="eng-item">
+          <div class="k">Prompt / Spec Library</div>
+          <h4>Reusable briefing patterns</h4>
+          <p>A repeatable pattern for briefing Claude: persona/role, business problem, required sections, tone constraints, and a clear "done" state — the same pattern behind every module in QA Automate Pro and Firstdesk.</p>
+          <span class="status-tag tag-implemented"><span class="d"></span>Documented below</span>
+        </div>
+        <div class="eng-item">
+          <div class="k">System Prompts &amp; XML</div>
+          <h4>Structured, rubric-grounded prompts</h4>
+          <p>The XML-tagged system prompts in both case studies above — the QA evaluator and the Alex Reyes persona — are mine, written to mirror the same rubric-first thinking I use as a human evaluator.</p>
+          <span class="status-tag tag-planned"><span class="d"></span>Designed, not yet live-tested</span>
+        </div>
+        <div class="eng-item">
+          <div class="k">Model Selection</div>
+          <h4>Matching model to task</h4>
+          <p>I'd tier calls by stakes and volume — Haiku for high-volume triage, Sonnet for full rubric evaluations, Opus for disputed or edge-case scoring — the same logic in the model-tiering table above.</p>
+          <span class="status-tag tag-planned"><span class="d"></span>Designed approach</span>
+        </div>
+        <div class="eng-item">
+          <div class="k">Token &amp; Cost Optimization</div>
+          <h4>What I'm learning next</h4>
+          <p>Trimming context, chunking long transcripts instead of sending them whole, and tracking cost-per-evaluation at scale. This is the part of Claude engineering I haven't operationalized yet — and I'm naming that directly rather than glossing over it.</p>
+          <span class="status-tag tag-concept"><span class="d"></span>Currently learning</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AGENT SYSTEMS ================= -->
+  <section id="agents">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px;">Agent Systems</div>
+          <h2>Multi-agent thinking, grounded in a human process I've actually run.</h2>
+        </div>
+        <p>I haven't shipped a multi-agent orchestration framework. But QA evaluation → escalation → coaching is a human multi-agent workflow I've run for years — and it's the direct blueprint below.</p>
+      </div>
+      <div class="agent-flow reveal">
+        <div class="agent-role">
+          <div class="badge-circle">01</div>
+          <div><div class="role-name">Evaluator Agent</div><div class="role-desc">Scores a transcript against the fixed 7-section rubric and flags critical errors. Scripted logic today (Case 001); designed to be Claude-backed next.</div></div>
+        </div>
+        <div class="agent-role">
+          <div class="badge-circle">02</div>
+          <div><div class="role-name">Router / Escalation Agent</div><div class="role-desc">Sends disputed or low-confidence scores to a human reviewer instead of auto-publishing — the "evaluating the evaluator" calibration pass described in Case 001.</div></div>
+        </div>
+        <div class="agent-role">
+          <div class="badge-circle">03</div>
+          <div><div class="role-name">Coaching Agent</div><div class="role-desc">Turns a failed or low score into a SMART-goal coaching plan. Rules-based in QA Automate Pro's Coaching Center today; designed to become Claude-generated.</div></div>
+        </div>
+        <div class="agent-role">
+          <div class="badge-circle">04</div>
+          <div><div class="role-name">Persona Agent — "Alex Reyes"</div><div class="role-desc">Maintains one consistent employer voice across a multi-step simulation and reacts in character to whatever the learner sends. Live via a Claude-backed Edge Function in Firstdesk, with a scripted fallback if the call fails.</div></div>
+        </div>
+        <div class="agent-role">
+          <div class="badge-circle">05</div>
+          <div><div class="role-name">Guardrail layer</div><div class="role-desc">No agent auto-publishes an unreviewed decision — every score and reply lands in a human-facing review or fallback path first. This rule is applied consistently across both projects.</div></div>
+        </div>
+      </div>
+      <div class="eng-grid reveal" style="margin-top:1px;">
+        <div class="eng-item">
+          <div class="k">Failure Recovery</div>
+          <h4>Graceful degradation, not silent failure</h4>
+          <p>Firstdesk's Claude call has a real try/catch: if it fails for any reason, the app falls back to a scripted-but-in-character reply instead of breaking the learner's session.</p>
+          <span class="status-tag tag-implemented"><span class="d"></span>Implemented</span>
+        </div>
+        <div class="eng-item">
+          <div class="k">Human Approvals</div>
+          <h4>Nothing auto-publishes</h4>
+          <p>Every AI-facing score or output lands in the same editable review UI a human uses — accept, edit, or override before anything is final.</p>
+          <span class="status-tag tag-implemented"><span class="d"></span>Design principle, applied today</span>
+        </div>
+        <div class="eng-item">
+          <div class="k">Prompt Injection Mitigation</div>
+          <h4>Where I'm honest about the gap</h4>
+          <p>I understand the risk conceptually — a transcript could contain text trying to redirect an evaluator model — but I haven't implemented input sanitization or a dedicated defense layer yet. That's a specific gap I'm closing next, not something I'm claiming to have solved.</p>
+          <span class="status-tag tag-concept"><span class="d"></span>Currently learning</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCTION READINESS ================= -->
+  <section id="production">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px;">Production Readiness</div>
+          <h2>What's shipped, and what a real rollout would still need.</h2>
+        </div>
+        <p>A straight answer to "is this production?" — for both projects, section by section.</p>
+      </div>
+      <div class="pr-grid reveal">
+        <div class="pr-item">
+          <div class="head"><h4>Testing strategy</h4><span class="status-tag tag-planned"><span class="d"></span>Manual today</span></div>
+          <p>Every feature is manually click-tested across desktop, tablet, and mobile as it's built. An automated suite (e.g. Playwright) would come before any real API spend or user data.</p>
+        </div>
+        <div class="pr-item">
+          <div class="head"><h4>Evaluation framework</h4><span class="status-tag tag-implemented"><span class="d"></span>Implemented</span></div>
+          <p>The weighted rubric and critical-error gate are live and applied consistently. Next: track human-vs-AI agreement before ever removing the human reviewer.</p>
+        </div>
+        <div class="pr-item">
+          <div class="head"><h4>Monitoring</h4><span class="status-tag tag-planned"><span class="d"></span>Not yet needed / planned</span></div>
+          <p>QA Automate Pro is front-end only today, so there's no backend to monitor. Any live Claude integration would need latency, error-rate, and cost-per-call tracking from day one.</p>
+        </div>
+        <div class="pr-item">
+          <div class="head"><h4>Error handling</h4><span class="status-tag tag-implemented"><span class="d"></span>Implemented in Firstdesk</span></div>
+          <p>Firstdesk's Edge Function call has real try/catch handling with an in-character fallback. QA Automate Pro's simulated call has loading and error states built in.</p>
+        </div>
+        <div class="pr-item">
+          <div class="head"><h4>Human escalation</h4><span class="status-tag tag-implemented"><span class="d"></span>Design principle, applied today</span></div>
+          <p>Every AI-facing output lands in an editable human review UI. A formal disagreement-routing threshold (per the Case 001 calibration idea) is the next step.</p>
+        </div>
+        <div class="pr-item">
+          <div class="head"><h4>Security considerations</h4><span class="status-tag tag-planned"><span class="d"></span>Partially addressed</span></div>
+          <p>The Firstdesk Edge Function already keeps the Anthropic API key server-side, never in browser code. Rate limiting, input sanitization, and audit logging are planned, not built.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= APPROACH ================= -->
+  <section id="approach">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px;">How I Work</div>
+          <h2>I treat AI output like a scorecard, not a demo.</h2>
+        </div>
+        <p>Four things I hold constant across every Claude-powered build.</p>
+      </div>
+      <div class="approach-grid reveal">
+        <div class="approach-item">
+          <div class="k">01 · GROUNDED</div>
+          <h4>Real constraints, not vibes</h4>
+          <p>I design prompts and flows around the actual policy, script, or rubric a team already uses — not a generic "be helpful" instruction.</p>
+        </div>
+        <div class="approach-item">
+          <div class="k">02 · VERIFIABLE</div>
+          <h4>Every output can be checked</h4>
+          <p>Scores, flags, and recommendations are broken into auditable parts — critical errors, compliance issues, evidence — so a human can confirm or overrule them fast.</p>
+        </div>
+        <div class="approach-item">
+          <div class="k">03 · SEAMED FOR REAL APIS</div>
+          <h4>Demo-ready, production-shaped</h4>
+          <p>Simulated logic is written behind the same interface a live Claude API call would use, so connecting a real model later is a swap, not a rebuild.</p>
+        </div>
+        <div class="approach-item">
+          <div class="k">04 · SHIPPED</div>
+          <h4>Working software, not slides</h4>
+          <p>Every project here is a running product with real data and real interactions — because that's the only way to actually see where an AI workflow breaks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px;">Capabilities</div>
+          <h2>What I bring to an AI automation role — labeled honestly.</h2>
+        </div>
+        <p>Tiered on purpose: what I've actually used to ship these projects, versus what I'm actively learning next.</p>
+      </div>
+      <div class="reveal">
+        <div class="skill-group">
+          <div class="k"><span class="status-tag tag-implemented" style="margin-right:6px;"><span class="d"></span></span>Hands-on — used to build what's on this page</div>
+          <div class="pill-row">
+            <span class="skill-pill">Claude.ai &amp; Claude Code (spec-driven build partner)</span>
+            <span class="skill-pill">ChatGPT</span>
+            <span class="skill-pill">AI prompt &amp; spec design</span>
+            <span class="skill-pill">Evaluation rubric design</span>
+            <span class="skill-pill">HTML / CSS / JavaScript</span>
+            <span class="skill-pill">Chart.js dashboards</span>
+            <span class="skill-pill">Supabase (Auth, Postgres, Edge Functions — directed build)</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="k"><span class="status-tag tag-implemented" style="margin-right:6px;"><span class="d"></span></span>Quality &amp; operations — real professional experience</div>
+          <div class="pill-row">
+            <span class="skill-pill">Quality monitoring &amp; coaching</span>
+            <span class="skill-pill">Process improvement &amp; SOP compliance</span>
+            <span class="skill-pill">Reporting &amp; documentation</span>
+            <span class="skill-pill">Cross-functional coordination</span>
+            <span class="skill-pill">Google Workspace &amp; Microsoft Office</span>
+            <span class="skill-pill">Canva, Slack &amp; Zoom</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="k"><span class="status-tag tag-concept" style="margin-right:6px;"><span class="d"></span></span>Actively learning — next on my list, not claiming mastery</div>
+          <div class="pill-row">
+            <span class="skill-pill">Anthropic API (direct integration)</span>
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">REST APIs</span>
+            <span class="skill-pill">MCP</span>
+            <span class="skill-pill">LangChain / CrewAI / AutoGen</span>
+            <span class="skill-pill">RAG &amp; vector databases</span>
+            <span class="skill-pill">PostgreSQL (deeper query/schema work)</span>
+            <span class="skill-pill">Zapier &amp; Make</span>
+            <span class="skill-pill">Docker &amp; CI/CD</span>
+            <span class="skill-pill">Git / GitHub workflows</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DOCUMENTATION ================= -->
+  <section id="docs">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px;">Documentation</div>
+          <h2>The paperwork behind the demos.</h2>
+        </div>
+        <p>Real, downloadable docs — not filler. Written the way I'd document a QA process: plainly, and with the gaps included.</p>
+      </div>
+      <div class="doc-grid reveal">
+        <div class="doc-card">
+          <div class="ic">R</div>
+          <h5>Project README</h5>
+          <p>What QA Automate Pro is, how it's structured, and how to run it.</p>
+          <a href="docs/README.md" target="_blank" rel="noopener">↓ View README.md</a>
+        </div>
+        <div class="doc-card">
+          <div class="ic">A</div>
+          <h5>Architecture Document</h5>
+          <p>Full system diagrams for both projects — implemented vs. planned, clearly marked.</p>
+          <a href="docs/ARCHITECTURE.md" target="_blank" rel="noopener">↓ View ARCHITECTURE.md</a>
+        </div>
+        <div class="doc-card">
+          <div class="ic">P</div>
+          <h5>Prompt &amp; Spec Library</h5>
+          <p>The actual system prompts and the spec pattern I use to brief Claude.</p>
+          <a href="docs/PROMPT-DOCUMENTATION.md" target="_blank" rel="noopener">↓ View PROMPT-DOCUMENTATION.md</a>
+        </div>
+        <div class="doc-card">
+          <div class="ic">S</div>
+          <h5>QA Evaluation SOP</h5>
+          <p>The rubric and scoring methodology both projects are built around.</p>
+          <a href="docs/QA-EVALUATION-SOP.md" target="_blank" rel="noopener">↓ View QA-EVALUATION-SOP.md</a>
+        </div>
+        <div class="doc-card">
+          <div class="ic">D</div>
+          <h5>Deployment Notes</h5>
+          <p>What's actually live vs. deployment-dependent, especially for Firstdesk's Edge Function.</p>
+          <a href="docs/DEPLOYMENT-NOTES.md" target="_blank" rel="noopener">↓ View DEPLOYMENT-NOTES.md</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <h2>Let's talk about quality, operations, or AI.</h2>
+        <p>Open to roles as a QA Specialist, QA Trainer, Administrative Assistant, Operations Coordinator, Virtual Assistant, or Claude AI Specialist.</p>
+        <div class="contact-links">
+          <a href="mailto:esphelenea@gmail.com" class="btn btn-primary">✉ esphelenea@gmail.com</a>
+          <a href="https://wa.me/639812022003" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp · +63 981 202 2003</a>
+          <a href="https://www.linkedin.com/in/ma-helenea-garcia" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Helenea Garcia — Built &amp; documented like the products above.</span>
+    <span>PORTFOLIO_v1 · STATUS: OK</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // reveal-on-scroll
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // case-study tab switching (per-article, independent)
+  document.querySelectorAll('.case-deep').forEach(function(article){
+    var tabs = article.querySelectorAll('.case-tab');
+    var panels = article.querySelectorAll('.case-panel');
+    tabs.forEach(function(tab){
+      tab.addEventListener('click', function(){
+        tabs.forEach(function(t){ t.classList.remove('active'); });
+        panels.forEach(function(p){ p.classList.remove('active'); });
+        tab.classList.add('active');
+        var target = article.querySelector('#' + tab.dataset.target);
+        if (target) target.classList.add('active');
+      });
+    });
+  });
+
+  // mobile nav toggle
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  var navToggleIcon = document.getElementById('navToggleIcon');
+  if (navToggle) {
+    navToggle.addEventListener('click', function(){
+      var isOpen = navLinks.classList.toggle('mobile-open');
+      navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      navToggleIcon.textContent = isOpen ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        navLinks.classList.remove('mobile-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggleIcon.textContent = '☰';
+      });
+    });
+  }
+
+  // GitHub-pending links — honest placeholder, no fake repo
+  document.querySelectorAll('[data-github-pending]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      a.textContent = '⌥ Repo available on request — see Contact';
+      setTimeout(function(){ a.textContent = '⌥ GitHub — add repo link'; }, 2600);
+    });
+  });
+</script>
+</body>
+</html>
